@@ -1,0 +1,98 @@
+<div class="project-card">
+  <div class="project-layout">
+    <!-- COLUNA ESQUERDA - IMAGEM + AÇÕES -->
+    <div class="project-media">
+      <!-- CARROSSEL DE IMAGENS -->
+      <div class="media-carousel">
+        <div
+          class="media-track"
+          [style.transform]="'translateX(-' + activeImageIndex * 100 + '%)'"
+        >
+          @for (image of project.images; track image) {
+            <div class="media-slide">
+              <img [src]="image" [alt]="project.title" />
+            </div>
+          }
+        </div>
+
+        <!-- INDICADORES -->
+        <div class="media-dots">
+          @for (image of project.images; track image; let i = $index) {
+            <span
+              class="dot"
+              [class.active]="i === activeImageIndex"
+              (click)="goToImage(i)"
+            >
+            </span>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUNA DIREITA - TEXTO -->
+    <div class="project-info">
+      <h3 class="project-title">{{ project.title }}</h3>
+
+      <p
+        class="project-description"
+        [class.collapsed]="isMobile && !expandedDescription"
+      >
+        {{ project.description }}
+      </p>
+
+      <button
+        *ngIf="isMobile && project.description.length > 120"
+        class="toggle-description"
+        (click)="toggleDescription()"
+      >
+        {{ expandedDescription ? "Ver menos" : "Ver mais" }}
+      </button>
+
+      <!-- ÁREA SCROLLÁVEL -->
+      <div *ngIf="!isMobile" class="project-text-scroll">
+        <p class="project-description">
+          {{ project.description }}
+        </p>
+
+        <div class="tech-tags">
+          @for (tech of project.technologies; track tech) {
+            <span class="tech-tag">{{ tech }}</span>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AÇÕES FIXAS NA LATERAL DIREITA -->
+  <div class="project-actions-fixed">
+    @if (project.githubUrl) {
+      <app-mini-icon-card
+        [iconPath]="githubIconPath"
+        size="medium"
+        [iconSize]="24"
+        (click)="openLink(project.githubUrl!)"
+      >
+      </app-mini-icon-card>
+    }
+
+    @if (project.linkedinUrl) {
+      <app-mini-icon-card
+        [iconPath]="linkedinIconPath"
+        size="medium"
+        [iconSize]="24"
+        (click)="openLink(project.linkedinUrl!)"
+      >
+      </app-mini-icon-card>
+    }
+
+    @if (project.siteUrl) {
+      <app-mini-icon-card
+        [iconPath]="externalLinkIconPath"
+        size="medium"
+        [iconSize]="24"
+        (click)="openLink(project.siteUrl!)"
+      >
+      </app-mini-icon-card>
+    }
+  </div>
+</div>

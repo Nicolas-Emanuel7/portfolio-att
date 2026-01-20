@@ -1,0 +1,57 @@
+<section id="projects" class="projects-section">
+  <div class="projects-container">
+    <h2 class="projects-title">Projetos</h2>
+    
+    <div 
+      class="carousel-wrapper"
+      (mouseenter)="onCarouselMouseEnter()"
+      (mouseleave)="onCarouselMouseLeave()">
+      <!-- Botão Anterior -->
+      <button class="carousel-nav-btn prev-btn" (click)="prevProject()" aria-label="Projeto anterior">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+
+      <!-- Container do Carrossel -->
+      <div class="carousel-container">
+        <div 
+          class="carousel-track"
+          [class.transitioning]="isTransitioning"
+          [style.transform]="'translateX(' + (-currentIndex * 100) + '%)'">
+          
+          @for (project of displayProjects; track project.id; let i = $index) {
+            <div class="project-card-wrapper" [class.active]="i === currentIndex" [class.side]="i !== currentIndex">
+              <app-project
+                [project]="project"
+                [index]="getRealProjectIndex(i)"
+                [isActive]="i === currentIndex">
+              </app-project>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Botão Próximo -->
+      <button class="carousel-nav-btn next-btn" (click)="nextProject()" aria-label="Próximo projeto">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Indicadores de Posição (Dots) -->
+    @if (projects.length > 0) {
+      <div class="carousel-indicators">
+        @for (project of projects; track project.id; let i = $index) {
+          <button
+            class="indicator-dot"
+            [class.active]="realCurrentIndex === i"
+            (click)="goToProject(i)"
+            [attr.aria-label]="'Ir para projeto ' + (i + 1)">
+          </button>
+        }
+      </div>
+    }
+  </div>
+</section>
