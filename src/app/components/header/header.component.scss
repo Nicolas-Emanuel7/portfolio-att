@@ -21,7 +21,7 @@
 
 .header.scrolled {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-  border-bottom-color: var(--color-primary);
+  border-bottom-color: var(--color-accent-red);
 }
 
 .header-container {
@@ -45,7 +45,7 @@
 .dev-icon {
   width: 28px;
   height: 28px;
-  color: var(--color-primary);
+  color: var(--color-primary-gradient-start);
   flex-shrink: 0;
 }
 
@@ -74,7 +74,7 @@
   border: none;
   color: var(--color-text-main);
   font-family: 'PersonaText2', sans-serif;
-  font-size: 14px;
+  font-size: 20px;
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: -0.01em;
@@ -94,12 +94,12 @@
   transform: translateX(-50%);
   width: 0;
   height: 2px;
-  background: var(--color-primary);
+  background: var(--color-primary-gradient-horizontal);
   transition: width 0.3s ease;
 }
 
 .nav-item:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-gradient-start);
 }
 
 .nav-item:hover::after {
@@ -119,10 +119,11 @@
   align-items: center;
   gap: 8px;
   background: transparent;
-  border: 1px solid var(--color-primary);
+  border: 1px solid;
+  border-image: var(--color-primary-gradient) 1;
   color: var(--color-text-main);
   font-family: 'PersonaText2', sans-serif;
-  font-size: 13px;
+  font-size: 16px;
   text-transform: uppercase;
   padding: 10px 20px;
   cursor: pointer;
@@ -139,14 +140,17 @@
   left: -100%;
   width: 100%;
   height: 100%;
-  background: var(--color-primary);
+  background: var(--color-primary-gradient);
   transition: left 0.3s ease;
   z-index: -1;
 }
 
 .btn-cv:hover {
-  color: #000;
-  border-color: var(--color-primary-hover);
+  color: #fff;
+}
+
+.btn-cv:hover::before {
+  left: 0;
 }
 
 .btn-cv:hover::before {
@@ -166,7 +170,7 @@
   border: 1px solid var(--color-border-soft);
   color: var(--color-text-main);
   font-family: 'PersonaMenu', sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 400;
   text-transform: uppercase;
   width: 44px;
@@ -180,8 +184,8 @@
 }
 
 .btn-language:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
+  border-color: var(--color-primary-gradient-start);
+  color: var(--color-primary-gradient-start);
   background: rgba(230, 0, 18, 0.1);
 }
 

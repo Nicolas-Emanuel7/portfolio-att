@@ -6,7 +6,7 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './header.component.html',
-  styleUrl: './header.component.scss'
+  styleUrl: './header.component.scss',
 })
 export class HeaderComponent implements OnInit, OnDestroy {
   isVisible: boolean = false;
@@ -19,7 +19,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     { id: 'skills', label: 'Habilidades' },
     { id: 'projects', label: 'Projetos' },
     { id: 'experiences', label: 'Experiências' },
-    { id: 'contact', label: 'Contato' }
+    { id: 'contact', label: 'Contato' },
   ];
 
   ngOnInit(): void {
@@ -45,12 +45,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
     const homeRect = homeSection.getBoundingClientRect();
     const scrollY = window.scrollY || window.pageYOffset;
-    
+
     // Mostra o header quando começar a sair da área da home
     // Usa um threshold de 70% da altura da home ou quando a home sair da viewport
     const homeHeight = homeSection.offsetHeight;
     const threshold = homeHeight * 0.7;
-    
+
     this.isVisible = scrollY > threshold || homeRect.bottom < 100;
     this.isScrolled = scrollY > 50;
   }
@@ -64,7 +64,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
       window.scrollTo({
         top: offsetPosition,
-        behavior: 'smooth'
+        behavior: 'smooth',
       });
     }
   }

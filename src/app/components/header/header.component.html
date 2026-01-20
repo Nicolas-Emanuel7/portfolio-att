@@ -1,9 +1,26 @@
-<header class="header" [class.visible]="isVisible" [class.scrolled]="isScrolled">
+<header
+  class="header"
+  [class.visible]="isVisible"
+  [class.scrolled]="isScrolled"
+>
   <div class="header-container">
     <!-- Nome com ícone -->
     <div class="header-logo">
-      <svg class="dev-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M22 7.24l-9.19 5.69c-.49.3-1.16.3-1.65 0L2 7.24M2 16.76l9.19-5.69c.49-.3 1.16-.3 1.65 0L22 16.76M2 12l10-6 10 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <svg
+        class="dev-icon"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M22 7.24l-9.19 5.69c-.49.3-1.16.3-1.65 0L2 7.24M2 16.76l9.19-5.69c.49-.3 1.16-.3 1.65 0L22 16.76M2 12l10-6 10 6"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
       </svg>
       <h1 class="logo-text">Nicolas Emanuel</h1>
     </div>
@@ -11,9 +28,7 @@
     <!-- Menu Central -->
     <nav class="header-nav">
       @for (item of menuItems; track item.id) {
-        <button 
-          class="nav-item"
-          (click)="scrollToSection(item.id)">
+        <button class="nav-item" (click)="scrollToSection(item.id)">
           {{ item.label }}
         </button>
       }
@@ -23,13 +38,25 @@
     <div class="header-actions">
       <button class="btn-cv" (click)="downloadCV()">
         <span>Baixar CV</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
         </svg>
       </button>
-      
+
       <button class="btn-language" (click)="toggleLanguage()">
-        <span>{{ currentLanguage === 'pt' ? 'PT' : 'EN' }}</span>
+        <span>{{ currentLanguage === "pt" ? "PT" : "EN" }}</span>
       </button>
     </div>
   </div>

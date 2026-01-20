@@ -1,0 +1,16 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+// Garantir que o conteúdo não fique atrás do header fixo
+app-home,
+app-about,
+app-skills,
+app-projects,
+app-experiences,
+app-contact,
+app-footer {
+  display: block;
+  width: 100%;
+}
