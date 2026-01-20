@@ -1,0 +1,45 @@
+<section id="contact" class="contact-section">
+  <div class="contact-container">
+    <!-- Cabeçalho -->
+    <div class="contact-header">
+      <h2 class="contact-title">Vamos Conversar?</h2>
+      <div class="title-underline"></div>
+      <p class="contact-description">
+        Estou sempre aberto a novos desafios e oportunidades. Entre em contato para discutir projetos, 
+        colaborações ou apenas para trocar ideias sobre tecnologia e IA!
+      </p>
+    </div>
+
+    <!-- Cards de Contato -->
+    <div class="contact-cards">
+      <!-- Primeira Linha: Email, LinkedIn, GitHub -->
+      <div class="contact-row">
+        @for (item of contactItems.slice(0, 3); track item.type; let i = $index) {
+          <app-persona-card
+            [iconPath]="getIconPath(item.icon)"
+            [label]="item.label"
+            [value]="item.value"
+            [link]="item.link"
+            [clickable]="!!item.link"
+            size="small"
+            [index]="i">
+          </app-persona-card>
+        }
+      </div>
+
+      <!-- Segunda Linha: Localização, Disponibilidade -->
+      <div class="contact-row">
+        @for (item of contactItems.slice(3); track item.type; let i = $index) {
+          <app-persona-card
+            [iconPath]="getIconPath(item.icon)"
+            [label]="item.label"
+            [value]="item.value"
+            [value2]="item.value2"
+            size="large"
+            [index]="i + 3">
+          </app-persona-card>
+        }
+      </div>
+    </div>
+  </div>
+</section>
